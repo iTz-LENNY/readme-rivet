@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="349" viewBox="0 0 1120 349" role="img" aria-labelledby="title description">
+  <title id="title">Readme Rivet checking and correcting a README</title>
+  <desc id="description">Rivet reports a link with the wrong letter case and a missing npm script. With --fix it corrects the link and still reports the script.</desc>
+  <rect width="1120" height="349" rx="16" fill="#17171a"/>
+  <g font-family="ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="17.2" fill="#dcdce0">
+    <text x="42" y="58"><tspan fill="#ff7a2f">$</tspan> <tspan fill="#ffffff" font-weight="600">readme-rivet</tspan></text>
+    <text x="42" y="91"><tspan fill="#8f8f98">README.md:5</tspan> <tspan fill="#ffb454">[path-case]</tspan> Match the spelling on disk. Use docs/help/First%20Run.md#setup</text>
+    <text x="42" y="124"><tspan fill="#8f8f98">README.md:9</tspan> <tspan fill="#ffb454">[missing-script]</tspan> Missing script "bundle". Add it to package.json or update the command.</text>
+    <text x="42" y="157">2 findings. Run with --fix to correct 1 of them.</text>
+    <text x="42" y="210"><tspan fill="#ff7a2f">$</tspan> <tspan fill="#ffffff" font-weight="600">readme-rivet --fix</tspan></text>
+    <text x="42" y="243"><tspan fill="#7fd6a4">Corrected 1 link in README.md.</tspan></text>
+    <text x="42" y="276"><tspan fill="#8f8f98">README.md:9</tspan> <tspan fill="#ffb454">[missing-script]</tspan> Missing script "bundle". Add it to package.json or update the command.</text>
+    <text x="42" y="309">1 finding.</text>
+  </g>
+</svg>

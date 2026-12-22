@@ -1,0 +1,7 @@
+{
+  "name": "tide-notes",
+  "private": true,
+  "scripts": {
+    "build": "node build.js"
+  }
+}

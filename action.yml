@@ -1,0 +1,40 @@
+name: Readme Rivet
+description: Find broken links, headings and npm scripts in your README or every Markdown file.
+author: LEN-ON
+branding:
+  icon: link
+  color: green
+inputs:
+  directory:
+    description: The folder to check.
+    default: .
+  all:
+    description: Check every Markdown file. Use false for the README only.
+    default: 'true'
+  ignore:
+    description: Files or folders to skip, one per line. Only used when all is true.
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: 24
+    - shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --ignore-scripts --omit=dev --no-audit --no-fund
+    - shell: bash
+      env:
+        RIVET: ${{ github.action_path }}/bin/readme-rivet.js
+        DIRECTORY: ${{ inputs.directory }}
+        ALL: ${{ inputs.all }}
+        IGNORE: ${{ inputs.ignore }}
+      run: |
+        options=(--github)
+        if [ "$ALL" = true ]; then
+          options+=(--all)
+          while IFS= read -r path; do
+            if [ -n "$path" ]; then options+=("--ignore=$path"); fi
+          done <<< "$IGNORE"
+        fi
+        node "$RIVET" "${options[@]}" -- "$DIRECTORY"

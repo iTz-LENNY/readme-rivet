@@ -1,0 +1,43 @@
+{
+  "name": "readme-rivet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Find broken links, headings and npm scripts in a README or every Markdown file, and fix the ones with one right answer.",
+  "keywords": [
+    "readme",
+    "markdown",
+    "links",
+    "link-checker",
+    "anchors",
+    "lint",
+    "cli",
+    "git-hook"
+  ],
+  "author": "LEN-ON",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "readme-rivet": "bin/readme-rivet.js"
+  },
+  "files": [
+    "bin",
+    "lib"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node bin/readme-rivet.js --all --ignore examples"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iTz-LENNY/readme-rivet.git"
+  },
+  "homepage": "https://github.com/iTz-LENNY/readme-rivet#readme",
+  "bugs": "https://github.com/iTz-LENNY/readme-rivet/issues",
+  "dependencies": {
+    "github-slugger": "2.0.0",
+    "mdast-util-from-markdown": "2.1.0"
+  }
+}

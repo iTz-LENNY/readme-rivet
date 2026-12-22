@@ -1,0 +1,49 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            node: 22
+          - os: windows-latest
+            node: 24
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run check
+      - run: npm pack --dry-run
+      # The install steps from the README, in PowerShell on Windows.
+      - run: npm install --global .
+      - run: readme-rivet
+      - run: readme-rivet --fix examples/fixed
+      # The action itself, on this project and on one that must fail.
+      - uses: ./
+        with:
+          ignore: examples
+      - id: broken
+        uses: ./
+        continue-on-error: true
+        with:
+          directory: examples/broken
+      - if: steps.broken.outcome != 'failure'
+        run: exit 1
