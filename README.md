@@ -109,7 +109,7 @@ jobs:
   rivet:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: iTz-LENNY/readme-rivet@v1
         with:
           # Optional. One file or folder per line.

@@ -1,6 +1,6 @@
 {
   "name": "readme-rivet",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Find broken links, headings and npm scripts in a README or every Markdown file, and fix the ones with one right answer.",
   "keywords": [
